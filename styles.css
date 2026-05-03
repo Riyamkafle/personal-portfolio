@@ -724,7 +724,7 @@ html {
     margin-bottom: 1.5rem;
 }
 
-.skill-list {
+.skill-list {,,
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
