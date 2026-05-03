@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riyam Kafle - Data Analyst Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="cursor-ring"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Portfolio</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="menu-toggle">&#9776;</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-tag">Data Analyst Portfolio</span>
+                <h1>RIYAM<span class="highlight">KAFLE</span></h1>
+                <p class="title">I help people finding insights through data</p>
+                <p>Transforming complex data into actionable insights. Specialized in business analytics, data visualization, and strategic decision-making.</p>
+                <div class="cta-buttons">
+                    <button onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})">View Projects</button>
+                    <button onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Contact Me</button>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <div class="hero-image-circle">
+                    <img src="https://example.com/profile.jpg" alt="Riyam Kafle">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">About Me</span>
+                <h2 class="section-title">Data-driven insights for better decisions</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I'm a passionate Data Analyst dedicated to uncovering patterns and trends that drive business growth. With expertise in SQL, Python, and advanced visualization tools, I transform raw data into compelling stories that stakeholders can act on.</p>
+                    <p>My approach combines technical rigor with business acumen. I don't just analyze data &mdash; I ask the right questions, solve real problems, and deliver insights that matter. Whether it's exploratory data analysis, predictive modeling, or executive dashboards, I bridge the gap between data science and strategic decision-making.</p>
+                    <p>I'm constantly learning and evolving, staying current with the latest tools and methodologies in the data analytics landscape.</p>
+                </div>
+                <div class="about-image">
+                    <div class="about-data-visual" aria-hidden="true">
+                        <div class="data-bars">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="data-points">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="data-pulse"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <h2>Skills</h2>
+        <div class="skills-container">
+            <div class="skill-category">
+                <h3>Technical Skills</h3>
+                <ul>
+                    <li>Python</li>
+                    <li>SQL</li>
+                    <li>R</li>
+                    <li>Tableau</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>Analytical Skills</h3>
+                <ul>
+                    <li>Data Cleaning</li>
+                    <li>Statistical Analysis</li>
+                    <li>Predictive Modeling</li>
+                    <li>Data Visualization</li>
+                </ul>
+            </div>
+            <div class="skill-category">
+                <h3>Tools & Platforms</h3>
+                <ul>
+                    <li>Excel</li>
+                    <li>Power BI</li>
+                    <li>Google Analytics</li>
+                    <li>Jupyter Notebook</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">My Work</span>
+                <h2 class="section-title">Projects</h2>
+            </div>
+            <div id="projectsGrid" class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-accent" style="background: linear-gradient(90deg, #007BFF, #0056b3);"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">🗳️ Nepal Election Analysis 2022</h3>
+                        <p class="project-description">End-to-end analysis of Nepal's 2022 Federal Election using PostgreSQL and Python. Covers party vote share vs seat share, gender representation, regional dominance, and constituency-level competitiveness. Visualizations built with Matplotlib.</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>SQL</span>
+                            <span>PostgreSQL</span>
+                            <span>Matplotlib</span>
+                            <span>Power BI</span>
+                        </div>
+                        <a href="https://github.com/Riyamkafle/Nepal-Election-Analysis_2022" target="_blank" class="project-link">View on GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-accent" style="background: linear-gradient(90deg, #28a745, #1e7e34);"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">🏥 DHS Family Planning Analysis</h3>
+                        <p class="project-description">Analysis of modern contraceptive use among married women aged 15–49 using Demographic and Health Survey (DHS) data. Follows WHO and NGO reporting standards. Applied sampling weights for nationally representative estimates.</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>NumPy</span>
+                            <span>Matplotlib</span>
+                            <span>Jupyter Notebook</span>
+                        </div>
+                        <a href="https://github.com/Riyamkafle/DHS-Family-Planning-Analysis-Python" target="_blank" class="project-link">View on GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-accent" style="background: linear-gradient(90deg, #6f42c1, #563d7c);"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">🛒 Amazon Sales Analysis</h3>
+                        <p class="project-description">Exploratory data analysis of Amazon sales data using Python. Focuses on data cleaning, trend identification, and generating actionable sales insights from raw transactional records.</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>Jupyter Notebook</span>
+                            <span>EDA</span>
+                        </div>
+                        <a href="https://github.com/Riyamkafle/Python_Amazon_Sales_Analysis" target="_blank" class="project-link">View on GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <div class="project-accent" style="background: linear-gradient(90deg, #fd7e14, #e8590c);"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">📊 Aarambha Hospital Analysis</h3>
+                        <p class="project-description">Comprehensive Power BI dashboard for Aarambha Hospital covering patient data, billing vs insurance comparison, bed occupancy breakdowns, and diagnosis frequency. Built with DAX calculations and interactive filters.</p>
+                        <div class="project-tags">
+                            <span>Power BI</span>
+                            <span>Excel</span>
+                            <span>DAX</span>
+                            <span>Data Modeling</span>
+                        </div>
+                        <a href="https://github.com/Riyamkafle/Aarambha_hospital_analysis" target="_blank" class="project-link">View on GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card">
+                    <div class="project-accent" style="background: linear-gradient(90deg, #20c997, #17a2b8);"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">🚗 OLA Data Analysis</h3>
+                        <p class="project-description">Ride-hailing data analysis project examining OLA trip patterns, revenue trends, and operational metrics. Focuses on extracting business insights from large-scale mobility data.</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>SQL</span>
+                            <span>Data Visualization</span>
+                        </div>
+                        <a href="https://github.com/Riyamkafle/ola-data-analysis" target="_blank" class="project-link">View on GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card">
+                    <div class="project-accent" style="background: linear-gradient(90deg, #dc3545, #bd2130);"></div>
+                    <div class="project-content">
+                        <h3 class="project-title">📈 Power BI Dashboard</h3>
+                        <p class="project-description">A professional interactive Power BI dashboard project demonstrating advanced data modeling, DAX measures, and business intelligence reporting techniques.</p>
+                        <div class="project-tags">
+                            <span>Power BI</span>
+                            <span>DAX</span>
+                            <span>Excel</span>
+                            <span>Data Visualization</span>
+                        </div>
+                        <a href="https://github.com/Riyamkafle/power_bi-dashboard" target="_blank" class="project-link">View on GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume" class="resume">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Background</span>
+                <h2 class="section-title">Experience & Education</h2>
+            </div>
+            <div class="resume-content">
+                <!-- Experience Column -->
+                <div class="resume-column">
+                    <h3 class="resume-col-title">💼 Experience</h3>
+                    
+                    <div class="resume-item resume-exp-1">
+                        <div class="resume-date">2024 - Present</div>
+                        <div class="resume-title">Data Analyst</div>
+                        <div class="resume-subtitle">Active Role</div>
+                        <p class="resume-description">Leading end-to-end analytics projects, building interactive dashboards, and delivering actionable business insights.</p>
+                        <div class="skill-tags">
+                            <span>Python</span>
+                            <span>SQL</span>
+                            <span>Power BI</span>
+                        </div>
+                    </div>
+
+                    <div class="resume-item resume-exp-2">
+                        <div class="resume-date">2023 - 2024</div>
+                        <div class="resume-title">Junior Data Analyst</div>
+                        <div class="resume-subtitle">Growth Phase</div>
+                        <p class="resume-description">Conducted exploratory data analysis, developed SQL queries, and created automated reports & visualizations.</p>
+                        <div class="skill-tags">
+                            <span>Excel</span>
+                            <span>Tableau</span>
+                        </div>
+                    </div>
+
+                    <div class="resume-item resume-exp-3">
+                        <div class="resume-date">2022 - 2023</div>
+                        <div class="resume-title">Data Analytics Intern</div>
+                        <div class="resume-subtitle">Foundational</div>
+                        <p class="resume-description">Mastered SQL & Python fundamentals, built dashboards, and supported senior analysts on key projects.</p>
+                        <div class="skill-tags">
+                            <span>Statistics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Column -->
+                <div class="resume-column">
+                    <h3 class="resume-col-title">🎓 Education</h3>
+                    
+                    <div class="resume-edu-card">
+                        <div class="edu-icon">🎯</div>
+                        <div class="edu-content">
+                            <div class="edu-label">Bachelor's Degree</div>
+                            <div class="resume-title">Bachelor in Computer Applications (BCA)</div>
+                            <div class="edu-college-link">
+                                <span>Nihareeka College of IT and Management</span>
+                                <a href="https://nihareekacollege.edu.np/" target="_blank" class="college-link-button" title="Visit official college website">
+                                    College Website <span class="link-arrow">↗</span>
+                                </a>
+                            </div>
+                            <div class="edu-location">📍 Tribhuvan University</div>
+                            <div class="edu-status">✓ Completed: 2024</div>
+                        </div>
+                    </div>
+
+                    <div class="resume-edu-card edu-card-2">
+                        <div class="edu-icon">📚</div>
+                        <div class="edu-content">
+                            <div class="edu-label">Higher Secondary</div>
+                            <div class="resume-title">Higher Secondary Education (+2)</div>
+                            <div class="edu-college-link">
+                                <span>Sukuna Multiple Campus</span>
+                                <a href="https://en.wikipedia.org/wiki/Sukuna_Multiple_Campus" target="_blank" class="college-link-button edu-card-2-link" title="View institution on Wikipedia">
+                                    Wikipedia Page <span class="link-arrow">↗</span>
+                                </a>
+                            </div>
+                            <div class="edu-status">✓ Completed: 2019</div>
+                        </div>
+                    </div>
+
+                    <div class="resume-certs">
+                        <div class="cert-label">🏆 Certifications</div>
+                        <ul>
+                            <li>Advanced Data Analytics (2024)</li>
+                            <li>Tableau & Power BI (2023)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="resumeAdminPanel" style="display:none">
+                <label for="resumeUpload">Upload Resume (PDF):</label>
+                <input type="file" id="resumeUpload" accept="application/pdf">
+                <button id="saveResume">Save Resume</button>
+                <p id="uploadSuccess" style="display:none; color: var(--accent);">Resume uploaded successfully!</p>
+                </div>
+
+                <div class="resume-download">
+                <button id="downloadResume" class="cta-button">⬇ Download Resume</button>
+                </div>
+            </div>
+
+            <div class="resume-cta">
+                <div>
+                    <h3>Ready for the next opportunity?</h3>
+                    <p>Open to full-time positions, freelance projects, and collaborative data initiatives.</p>
+                </div>
+                <div class="resume-cta-actions">
+                    <a href="https://www.linkedin.com/in/riyam-kafle-5a92311a8/" target="_blank">View LinkedIn</a>
+                    <a href="https://github.com/Riyamkafle" target="_blank">View Projects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Contact</h2>
+        <form>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" required></textarea>
+
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Riyam Kafle. All rights reserved.</p>
+    </footer>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
