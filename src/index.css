@@ -70,3 +70,16 @@ h2::after { content:""; display:block; width:4rem; height:5px; margin-top:.5rem;
 .tag { background:#f1ebff; color:#3d1d8f; }
 .art { background:var(--bg); border:1px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { .greet { animation:none; } }
+.cards { display:grid; gap:1.75rem; }
+@media (min-width:760px) { .cards { grid-template-columns:repeat(2,1fr); } }
+.proj { position:relative; padding:0; gap:0; overflow:hidden; }
+.proj::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s; background:radial-gradient(18rem circle at var(--x,50%) var(--y,50%),#6d38e026,transparent 70%); }
+.proj:hover::after { opacity:1; }
+.shot { position:relative; aspect-ratio:16/9; overflow:hidden; background:linear-gradient(135deg,#e8f6ee,#f1ebff); color:#06603c; }
+.shot img,.shot svg { width:100%; height:100%; transition:transform .5s; }
+.shot img { object-fit:cover; object-position:top; }
+.shot svg { padding:1.5rem; }
+.proj:hover .shot img,.proj:hover .shot svg { transform:scale(1.06); }
+.shot small { position:absolute; right:.75rem; bottom:.4rem; color:#063b22; }
+.body { display:flex; flex:1; flex-direction:column; gap:.8rem; padding:1.5rem; }
+@media (prefers-reduced-motion: reduce) { .shot img,.shot svg { transition:none; } .proj:hover .shot img,.proj:hover .shot svg { transform:none; } }
