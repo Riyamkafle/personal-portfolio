@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;600;700&display=swap");
 @import "tailwindcss";
 
-:root { --bg:#fff; --soft:#e9f7ef; --card:#fff; --ink:#0c2b20; --mute:#476357; --line:#cfe6da; --accent:#08734c; --forest:#0b3b2a; --violet:#7c4dff; }
+:root { --bg:#fff9e9; --soft:#fcefc7; --card:#fffdf5; --ink:#12291d; --mute:#526152; --line:#eadfb8; --accent:#08734c; --forest:#0b3b2a; --violet:#7c4dff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#07170f; --soft:#0c2318; --card:#102b1e; --ink:#eafaf1; --mute:#a3c4b3; --line:#21473a; --accent:#4ade9b; --forest:#bff3d6; } }
 :root[data-theme="dark"] { --bg:#07170f; --soft:#0c2318; --card:#102b1e; --ink:#eafaf1; --mute:#a3c4b3; --line:#21473a; --accent:#4ade9b; --forest:#bff3d6; }
 
@@ -45,3 +45,19 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--violet); outline-
 .tag { background:var(--soft); border-radius:999px; padding:.15rem .7rem; font-size:.85rem; font-weight:600; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:1.5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } .dot,.btn { transition:none; } }
+.bento { display:grid; gap:1.25rem; }
+@media (min-width:760px) { .bento { grid-template-columns:repeat(6,1fr); } .bento>*:nth-child(4n+1),.bento>*:nth-child(4n) { grid-column:span 4; } .bento>*:nth-child(4n+2),.bento>*:nth-child(4n+3) { grid-column:span 2; } }
+.proj { display:flex; flex-direction:column; gap:.75rem; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:1.25rem; transition:transform .25s,border-color .25s,opacity .25s; }
+.proj:hover,.proj:focus-within { transform:translateY(-5px); border-color:var(--accent); }
+.proj.dim { opacity:.35; }
+.art { background:var(--soft); border-radius:16px; padding:.75rem; font-size:.75rem; }
+.art svg { width:100%; height:8rem; color:var(--accent); }
+.draw { stroke-dasharray:500; animation:draw 2s ease both; }
+.grow { transform-origin:bottom; transform-box:fill-box; animation:grow 1.2s ease both; }
+.proj:hover .grow { animation:pulse .8s ease infinite alternate; }
+@keyframes draw { from { stroke-dashoffset:500; } }
+@keyframes grow { from { transform:scaleY(0); } }
+@keyframes pulse { to { transform:scaleY(.7); } }
+dialog { margin:12vh auto auto; width:min(32rem,92vw); background:var(--card); color:var(--ink); border:2px solid var(--violet); border-radius:18px; padding:1rem; }
+dialog::backdrop { background:#0006; }
+@media (prefers-reduced-motion: reduce) { .draw,.grow,.proj:hover .grow { animation:none; } .proj { transition:none; } }
