@@ -1,8 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;600;700&display=swap");
 @import "tailwindcss";
 
-:root { --bg:#fff9e9; --soft:#fcefc7; --card:#fffdf5; --ink:#12291d; --mute:#526152; --line:#eadfb8; --accent:#08734c; --forest:#0b3b2a; --violet:#7c4dff; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#07170f; --soft:#0c2318; --card:#102b1e; --ink:#eafaf1; --mute:#a3c4b3; --line:#21473a; --accent:#4ade9b; --forest:#bff3d6; } }
+:root { --bg:#fff; --soft:#fbfaf4; --card:#fff; --ink:#063b22; --mute:#1d4d35; --line:#e6e4da; --accent:#06603c; --forest:#063b22; --violet:#6d38e0; }
 :root[data-theme="dark"] { --bg:#07170f; --soft:#0c2318; --card:#102b1e; --ink:#eafaf1; --mute:#a3c4b3; --line:#21473a; --accent:#4ade9b; --forest:#bff3d6; }
 
 html { scroll-behavior:smooth; scroll-padding-top:5rem; }
@@ -61,3 +60,13 @@ a:focus-visible,button:focus-visible { outline:3px solid var(--violet); outline-
 dialog { margin:12vh auto auto; width:min(32rem,92vw); background:var(--card); color:var(--ink); border:2px solid var(--violet); border-radius:18px; padding:1rem; }
 dialog::backdrop { background:#0006; }
 @media (prefers-reduced-motion: reduce) { .draw,.grow,.proj:hover .grow { animation:none; } .proj { transition:none; } }
+.greet { display:inline-block; color:var(--violet); animation:pop .5s ease; }
+@keyframes pop { from { opacity:0; transform:translateY(.4em); } }
+.lead { font-size:clamp(1.3rem,3vw,1.9rem); font-weight:700; margin-top:1rem; }
+.photo { box-shadow:14px 14px 0 var(--violet); }
+h2::after { content:""; display:block; width:4rem; height:5px; margin-top:.5rem; border-radius:9px; background:var(--violet); }
+.proj,.card { box-shadow:0 10px 30px #063b2212; }
+.proj:hover,.proj:focus-within { border-color:var(--violet); }
+.tag { background:#f1ebff; color:#3d1d8f; }
+.art { background:var(--bg); border:1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { .greet { animation:none; } }
