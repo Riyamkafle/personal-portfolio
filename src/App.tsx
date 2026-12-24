@@ -1,42 +1,39 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { profile, featured, more, services, duties, skills, education, type Project } from './data'
 
-const Link = ({ href, children }: { href: string; children: ReactNode }) => (
-  <a className="btn" href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{children}</a>
+const flow = [
+  ['Listen', 'I gather and analyze what the client actually needs.'],
+  ['Document', 'I turn it into a BRD the technical team can build from.'],
+  ['Analyze', 'I clean and query data with SQL and Python.'],
+  ['Show', 'I build dashboards that make the answer easy to see.'],
+]
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' }
+
+const Links = ({ p }: { p: Project }) => (
+  <div className="flex gap-3 flex-wrap mt-4">
+    {p.live && <a className="btn solid" href={p.live} {...ext}>Live demo</a>}
+    <a className="btn" href={p.code} {...ext}>View code</a>
+  </div>
 )
 
-const Section = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
-  <section id={id} className="wrap py-14 border-t border-(--line)">
-    <h2 className="text-3xl mb-8">{title}</h2>
-    {children}
-  </section>
-)
-
-const Card = ({ p }: { p: Project }) => (
-  <article className="card flex flex-col gap-3">
-    <h3 className="text-xl">{p.title}</h3>
-    <p className="mute">{p.text}</p>
-    <p className="text-sm text-(--accent)">{p.tags.join(' · ')}</p>
-    <div className="flex gap-2 mt-auto pt-2">
-      {p.live && <Link href={p.live}>Live demo</Link>}
-      <Link href={p.code}>Code</Link>
-    </div>
-  </article>
+const Tags = ({ p }: { p: Project }) => (
+  <div className="flex gap-2 flex-wrap mt-3">{p.tags.map(t => <span key={t} className="tag">{t}</span>)}</div>
 )
 
 export default function App() {
+  const [step, setStep] = useState(0)
   const [filter, setFilter] = useState('All')
   const toggle = () => {
     const root = document.documentElement
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
     root.dataset.theme = dark ? 'light' : 'dark'
   }
-  const shown = more.filter(p => filter === 'All' || p.tags.includes(filter))
 
   return (
     <>
-      <header className="sticky top-0 z-10 bg-(--bg) border-b border-(--line)">
-        <nav className="wrap flex flex-wrap items-center gap-4 py-4 text-sm">
+      <header className="bar">
+        <nav className="wrap flex flex-wrap items-center gap-5 py-4">
           <a href="#top" className="font-semibold mr-auto">{profile.name}</a>
           <a href="#projects">Projects</a>
           <a href="#experience">Experience</a>
@@ -46,55 +43,75 @@ export default function App() {
       </header>
 
       <main id="top">
-        <div className="wrap py-20">
-          <p className="text-(--accent) font-semibold mb-3">Business Development Officer · Kathmandu</p>
-          <h1 className="text-4xl md:text-6xl max-w-3xl leading-tight">From business requirements to working insight.</h1>
-          <p className="mute text-lg max-w-2xl mt-6">I work between clients and technical teams, write BRDs and technical documents, and build analytics projects from data cleaning to dashboards.</p>
-          <div className="flex flex-wrap gap-3 mt-8">
-            <Link href="#projects">View projects</Link>
-            <Link href="#contact">Contact me</Link>
-            {profile.resume && <Link href={profile.resume}>Resume</Link>}
+        <div className="hero">
+          <div className="wrap hero-grid">
+            <div>
+              <h1>I turn business needs into working insight.</h1>
+              <p className="text-lg mt-5 opacity-85">Business Development Officer in Kathmandu, working between clients, technical teams and data.</p>
+              <div className="flex gap-3 flex-wrap mt-8">
+                <a className="btn solid" href="#projects">See my projects</a>
+                <a className="btn" href="#contact">Contact me</a>
+              </div>
+            </div>
+            <div className="panel">
+              <div className="steps">
+                {flow.map(([name], i) => (
+                  <button key={name} className={`step ${i <= step ? 'on' : ''}`} aria-pressed={i === step} onClick={() => setStep(i)}>{name}</button>
+                ))}
+              </div>
+              <h3>{flow[step][0]}</h3>
+              <p className="mt-2 min-h-20">{flow[step][1]}</p>
+            </div>
           </div>
         </div>
 
-        <Section id="services" title="What I do">
-          <div className="grid sm:grid-cols-2 gap-4">
-            {services.map(([t, d]) => <div key={t} className="card"><h3 className="text-lg mb-2">{t}</h3><p className="mute">{d}</p></div>)}
-          </div>
-        </Section>
-
-        <Section id="experience" title="Experience">
-          <h3 className="text-xl">Business Development Officer, <a className="text-(--accent)" href="https://nimble.com.np" target="_blank" rel="noopener noreferrer">Nimble Infosys</a></h3>
-          <p className="mute mb-4">Enterprise software: HRMS, payroll, inventory, fixed assets and workflow.</p>
-          <ul className="list-disc pl-5 space-y-1">{duties.map(d => <li key={d}>{d}</li>)}</ul>
-        </Section>
-
-        <Section id="projects" title="Featured projects">
-          <div className="grid md:grid-cols-2 gap-5">{featured.map(p => <Card key={p.title} p={p} />)}</div>
-          <h2 className="text-2xl mt-14 mb-4">More projects</h2>
-          <div className="flex flex-wrap gap-2 mb-5">
+        <section id="projects" className="wrap sec">
+          <h2>Selected work</h2>
+          {featured.map(p => (
+            <article key={p.title} className="row">
+              <h3>{p.title}</h3>
+              <div><p className="mute">{p.text}</p><Tags p={p} /><Links p={p} /></div>
+            </article>
+          ))}
+          <h2 className="mt-12">More projects</h2>
+          <div className="flex gap-2 flex-wrap mb-6">
             {['All', 'Python', 'SQL', 'Power BI'].map(f => (
-              <button key={f} className={`btn ${filter === f ? 'underline' : ''}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>
+              <button key={f} className="btn" aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>
             ))}
           </div>
-          <div className="grid md:grid-cols-2 gap-5">{shown.map(p => <Card key={p.title} p={p} />)}</div>
-        </Section>
-
-        <Section id="about" title="Skills and education">
-          {Object.entries(skills).map(([k, v]) => <p key={k} className="mb-3"><strong>{k}:</strong> <span className="mute">{v}</span></p>)}
-          <ul className="list-disc pl-5 mt-6 space-y-1">{education.map(e => <li key={e}>{e}</li>)}</ul>
-        </Section>
-
-        <Section id="contact" title="Let's talk">
-          <div className="flex flex-wrap gap-3">
-            {profile.email && <Link href={`mailto:${profile.email}`}>Email me</Link>}
-            {profile.email && <button className="btn" onClick={() => navigator.clipboard.writeText(profile.email)}>Copy email</button>}
-            <Link href={profile.linkedin}>LinkedIn</Link>
-            <Link href={profile.github}>GitHub</Link>
+          <div className="grid md:grid-cols-2 gap-5">
+            {more.filter(p => filter === 'All' || p.tags.includes(filter)).map(p => (
+              <article key={p.title} className="card"><h3>{p.title}</h3><p className="mute mt-2">{p.text}</p><Tags p={p} /><Links p={p} /></article>
+            ))}
           </div>
-        </Section>
+        </section>
+
+        <section id="experience" className="wrap sec">
+          <h2>Experience</h2>
+          <div className="row">
+            <div><h3>Business Development Officer</h3><a href="https://nimble.com.np" {...ext}>Nimble Infosys</a></div>
+            <ul className="list-disc pl-5">{duties.map(d => <li key={d}>{d}</li>)}</ul>
+          </div>
+          {services.map(([t, d]) => <div key={t} className="row"><h3>{t}</h3><p className="mute">{d}</p></div>)}
+        </section>
+
+        <section className="wrap sec">
+          <h2>Skills and education</h2>
+          {Object.entries(skills).map(([k, v]) => <div key={k} className="row"><h3>{k}</h3><p className="mute">{v}</p></div>)}
+          <ul className="list-disc pl-5 mt-6">{education.map(e => <li key={e}>{e}</li>)}</ul>
+        </section>
+
+        <section id="contact" className="hero">
+          <div className="wrap">
+            <h2>Let’s talk</h2>
+            <div className="flex gap-3 flex-wrap">
+              {profile.email && <a className="btn solid" href={`mailto:${profile.email}`}>Email me</a>}
+              <a className="btn" href={profile.linkedin} {...ext}>LinkedIn</a>
+              <a className="btn" href={profile.github} {...ext}>GitHub</a>
+            </div>
+          </div>
+        </section>
       </main>
-      <footer className="wrap py-8 text-sm mute">© 2026 {profile.name}</footer>
     </>
   )
 }
