@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 
 const flow = [
-  ['Listen', 'I gather and analyze what the client actually needs.'],
-  ['Document', 'I turn it into a BRD the technical team can build from.'],
-  ['Analyze', 'I clean and query data with SQL and Python.'],
-  ['Show', 'I build dashboards that make the answer easy to see.'],
+  ['Client need', 'I gather and analyze what the client actually needs.'],
+  ['BRD', 'I turn it into a document the technical team can build from.'],
+  ['Data', 'I clean and query data with SQL and Python.'],
+  ['Dashboard', 'I build dashboards that make the answer easy to see.'],
 ]
 const sizes = [6, 8, 11, 15]
 
@@ -29,21 +29,26 @@ export default function Hero() {
 
   return (
     <div className="hero">
-      <div className="wrap hero-grid">
-        <div>
-          <img className="photo" src="/photo.jpg" alt="Riyam Kafle" onError={e => e.currentTarget.style.display = 'none'} />
-          <h1>I turn business needs into working insight.</h1>
-          <p className="text-lg mt-5 opacity-85">Business Development Officer in Kathmandu, working between clients, technical teams and data.</p>
-          <div className="flex gap-3 flex-wrap mt-8">
-            <a className="btn solid" href="#projects">See my projects</a>
-            <a className="btn" href="#contact">Contact me</a>
+      <div className="wrap">
+        <div className="hero-grid">
+          <div>
+            <h1>I turn business needs into working insight.</h1>
+            <p className="mute text-lg mt-5">I’m Riyam Kafle, a Business Development Officer in Kathmandu, working between clients, technical teams and data.</p>
+            <div className="flex gap-3 flex-wrap mt-8">
+              <a className="btn solid" href="#projects">See my projects</a>
+              <a className="btn" href="#contact">Contact me</a>
+            </div>
           </div>
+          <img className="photo" src="/photo.jpg" alt="Riyam Kafle" onError={e => e.currentTarget.style.display = 'none'} />
         </div>
         <div className="panel">
-          <div className="steps">
-            {flow.map(([name], i) => (
-              <button key={name} className={`step ${i <= step ? 'on' : ''}`} aria-pressed={i === step} onClick={() => { setAuto(false); setStep(i) }}>{name}</button>
-            ))}
+          <div>
+            <div className="steps">
+              {flow.map(([name], i) => (
+                <button key={name} className={`step ${i === step ? 'on' : ''}`} aria-pressed={i === step} onClick={() => { setAuto(false); setStep(i) }}>{name}</button>
+              ))}
+            </div>
+            <p className="mute mt-4 min-h-14">{flow[step][1]}</p>
           </div>
           <svg viewBox="0 0 320 200" className="w-full" aria-hidden="true">
             {Array.from({ length: 40 }, (_, i) => {
@@ -51,7 +56,6 @@ export default function Hero() {
               return <circle key={i} className="dot" r="6" style={{ transform: `translate(${x}px, ${y}px)`, transitionDelay: `${i * 12}ms` }} />
             })}
           </svg>
-          <p className="mt-3 min-h-14">{flow[step][1]}</p>
         </div>
       </div>
     </div>
