@@ -1,9 +1,8 @@
+import Work from './Work'
 import { useState } from 'react'
-import { research, domain, posts } from './content'
 import { profile } from './data'
 
 export default function Extra() {
-  const [tab, setTab] = useState(0)
   const [name, setName] = useState('')
   const [msg, setMsg] = useState('')
   const [copied, setCopied] = useState(false)
@@ -11,42 +10,7 @@ export default function Extra() {
 
   return (
     <>
-      <section id="research" className="wrap sec">
-        <h2>Research</h2>
-        {research.map(r => (
-          <article key={r.title} className="paper">
-            <span className="tag">{r.status}</span>
-            <h3>{r.title}</h3>
-            <p className="mute">{r.text}</p>
-            {r.link && <a className="btn" href={r.link} target="_blank" rel="noopener noreferrer">Read paper</a>}
-          </article>
-        ))}
-      </section>
-
-      <section id="domain" className="wrap sec">
-        <h2>People, property and process</h2>
-        <p className="mute mb-5 max-w-2xl">I work at <a className="underline" href="https://nimble.com.np" target="_blank" rel="noopener noreferrer">Nimble Infosys</a>, which builds HR, asset and workflow software for organizations in Nepal. Good systems start with how an organization really works.</p>
-        <div className="flex flex-wrap gap-2 mb-4">
-          {domain.map(([n], i) => <button key={n} className="btn" aria-pressed={tab === i} onClick={() => setTab(i)}>{n}</button>)}
-        </div>
-        <div className="paper">
-          <h3>{domain[tab][0]}</h3>
-          <p>{domain[tab][1]}</p>
-          <p className="mute"><strong>A question I would ask:</strong> {domain[tab][2]}</p>
-        </div>
-      </section>
-
-      <section id="blog" className="wrap sec">
-        <h2>Blog</h2>
-        <div className="grid md:grid-cols-2 gap-5">
-          {posts.map(p => (
-            <details key={p.title} className="paper">
-              <summary>{p.title}</summary>
-              {p.body.map(t => <p key={t} className="mute">{t}</p>)}
-            </details>
-          ))}
-        </div>
-      </section>
+      <Work />
 
       <section id="contact" className="wrap sec">
         <h2>Let’s talk</h2>

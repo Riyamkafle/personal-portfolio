@@ -209,3 +209,4 @@ h2::after { width:2.5rem; height:3px; margin-top:.6rem; }
 .paper { padding:1.25rem; gap:.6rem; }
 #blog .grid { align-items:start; }
 @media (max-width:759px) { .sec { padding-block:2.25rem; } h2 { margin-bottom:1.1rem; } }
+.intro { max-width:42rem; margin-bottom:1.5rem; } .paper img { width:100%; border-radius:10px; }
