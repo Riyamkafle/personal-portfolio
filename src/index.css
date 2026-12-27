@@ -152,3 +152,29 @@ h2::after { content:""; display:block; width:4rem; height:5px; margin-top:.5rem;
 .rk-photo { width:100%; height:100%; object-fit:cover; object-position:center top; border:6px solid #fff; border-radius:220px 220px 28px 28px; box-shadow:0 24px 60px #0a2a1c24; background:#dce8e2; }
 .rk-name { position:absolute; left:50%; bottom:-22px; transform:translateX(-50%); width:min(86%,20rem); text-align:center; background:#0b3b26; color:#fff; padding:1rem; border-radius:16px; font-weight:700; font-size:1.15rem; }
 @media (min-width:900px) { .rk-grid { grid-template-columns:1.05fr .95fr; text-align:left; gap:3.5rem; } .rk-lead { margin-inline:0; } .rk-buttons { justify-content:flex-start; } }
+html { overflow-x:clip; }
+.nav { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding-block:.7rem; }
+.brand { margin-right:auto; font-weight:800; }
+.tool { min-height:44px; min-width:44px; padding:0 .7rem; font-weight:700; cursor:pointer; }
+.menu { display:none; width:100%; flex-direction:column; }
+.menu.show { display:flex; }
+.menu a { padding:.8rem .9rem; border-radius:10px; font-weight:600; }
+.menu a[aria-current] { background:#e8f6ee; color:#063b22; }
+@media (min-width:760px) { .burger { display:none; } .menu,.menu.show { display:flex; flex-direction:row; width:auto; order:-1; } .brand { order:-2; } }
+@media (max-width:759px) {
+  .sec,.hero { padding-block:2.5rem; }
+  h1 { font-size:2.1rem; }
+  .rk-grid { gap:2.5rem; text-align:center; }
+  .rk-buttons .btn { width:100%; text-align:center; }
+  .panel { padding:1rem; margin-top:2rem; }
+  .body { padding:1.1rem; }
+  .body h3 { font-size:1.3rem; }
+  .body .btn { flex:1; text-align:center; }
+}
+.paper { display:flex; flex-direction:column; align-items:flex-start; gap:.8rem; background:var(--card); border:1px solid var(--line); border-left:5px solid var(--violet); border-radius:18px; padding:1.5rem; }
+details.paper { display:block; }
+details p { margin-top:.8rem; }
+summary { cursor:pointer; font-weight:700; font-size:1.15rem; }
+.paper label { width:100%; font-weight:700; }
+.field { display:block; width:100%; margin-top:.3rem; padding:.7rem; border:1px solid var(--line); border-radius:10px; background:var(--bg); font-weight:400; }
+@media (min-width:760px) and (max-width:980px) { .brand { width:100%; } }

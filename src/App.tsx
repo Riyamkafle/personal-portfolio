@@ -1,3 +1,5 @@
+import Extra from './Extra'
+import Nav from './Nav'
 import Card from './Card'
 import { useEffect, useRef, useState } from 'react'
 import Hero from './Hero'
@@ -33,16 +35,7 @@ export default function App() {
   return (
     <>
       <div className="progress" style={{ width: `${progress}%` }} />
-      <header className="bar">
-        <nav className="wrap flex flex-wrap items-center gap-4 py-4">
-          <a href="#top" className="font-bold mr-auto">{profile.name}</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
-          <button onClick={openSearch}>Search</button>
-          <button onClick={toggle} aria-label="Toggle theme">◐</button>
-        </nav>
-      </header>
+      <Nav onSearch={openSearch} onTheme={toggle} />
 
       <dialog ref={search}>
         <input autoFocus className="w-full p-3 bg-transparent" placeholder="Search projects or skills" aria-label="Search projects" value={query} onChange={e => setQuery(e.target.value)} />
@@ -80,16 +73,7 @@ export default function App() {
           <ul className="list-disc pl-5 mt-6">{education.map(e => <li key={e}>{e}</li>)}</ul>
         </section>
 
-        <section id="contact" className="hero">
-          <div className="wrap">
-            <h2>Let’s talk</h2>
-            <div className="flex gap-3 flex-wrap">
-              {profile.email && <a className="btn solid" href={`mailto:${profile.email}`}>Email me</a>}
-              <a className="btn" href={profile.linkedin} {...ext}>LinkedIn</a>
-              <a className="btn" href={profile.github} {...ext}>GitHub</a>
-            </div>
-          </div>
-        </section>
+        <Extra />
       </main>
     </>
   )
