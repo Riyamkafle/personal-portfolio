@@ -44,3 +44,11 @@ export const projects = [
 
 export const interests = ['International student mobility and migration', 'Applied econometrics and time-series forecasting', 'Quantitative policy analysis', 'Business intelligence and decision science', 'Public-sector data analytics', 'Information systems and institutional performance']
 export const future = ['Evidence-based public policy', 'Data-driven institutional performance', 'Digital transformation in developing economies', 'Forecasting in public-sector decisions']
+
+export const hr = [
+  { id: 'people', title: 'People: HR and payroll', text: 'I think of HR software as following one person’s journey: hiring, onboarding, attendance, leave, pay, appraisal and exit. When those steps live in separate files, small errors travel all the way to the salary sheet.', points: ['Recruitment and onboarding', 'Attendance and leave', 'Payroll and self-service', 'Appraisal and exit'] },
+  { id: 'nepal', title: 'Designing for Nepal', text: 'Software built elsewhere often treats local rules as an afterthought. In Nepal, the Labour Act, income tax, SSF, PF and CIT shape the requirements, so I want them discussed at the start of a project, not patched in later.', points: ['Labour Act', 'TDS', 'SSF, PF and CIT', 'Multi-branch rules'] },
+  { id: 'property', title: 'Property: assets and inventory', text: 'An asset has a life too. It is bought, assigned, moved, repaired, depreciated and retired. Good records answer where it is, who holds it and what it is worth.', points: ['Procurement', 'Assignment and transfer', 'Depreciation', 'Disposal'] },
+  { id: 'process', title: 'Process: approvals and documents', text: 'Many delays hide between steps: a memo waiting on a desk or an approval with no backup person. I like to map the real route first, then automate it.', points: ['Memos and documents', 'Multi-level approvals', 'Online recruitment', 'Workflow visibility'] },
+  { id: 'connect', title: 'Connected systems', text: 'HR data rarely stays in one place. It may need to reach attendance devices, banks, accounting software and payment services, so asking about integration early saves rework.', points: ['Biometric devices', 'Banking and accounting', 'ERP', 'APIs'] },
+]

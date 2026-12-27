@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { profile } from './data'
 
-const links = [['projects', 'Projects'], ['experience', 'Experience'], ['research', 'Research'], ['blog', 'Blog'], ['contact', 'Contact']]
+const links = [['about', 'About'], ['projects', 'Projects'], ['experience', 'Experience'], ['domain', 'Domain'], ['research', 'Research'], ['blog', 'Blog'], ['contact', 'Contact']]
 
 export default function Nav({ onSearch, onTheme }: { onSearch: () => void; onTheme: () => void }) {
   const [open, setOpen] = useState(false)

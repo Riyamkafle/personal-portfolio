@@ -1,52 +1,27 @@
 import Intro from './Intro'
-import { useEffect, useState } from 'react'
 
-const flow = [
-  ['Client need', 'I gather and analyze what the client actually needs.'],
-  ['BRD', 'I turn it into a document the technical team can build from.'],
-  ['Data', 'I clean and query data with SQL and Python.'],
-  ['Dashboard', 'I build dashboards that make the answer easy to see.'],
+const facts = [
+  ['Where I am', 'Kathmandu, Nepal'],
+  ['Background', 'BCA, Tribhuvan University'],
+  ['Now', 'Business and operations work at Nimble Infosys'],
+  ['Interests', 'Data, information systems and research'],
 ]
-const sizes = [6, 8, 11, 15]
-
-function spot(i: number, step: number) {
-  let g = 0, n = i
-  while (n >= sizes[g]) n -= sizes[g++]
-  if (step === 0) return [(i * 137) % 290 + 15, (i * 89) % 170 + 15]
-  if (step === 1) return [55 + (i % 8) * 30, 40 + Math.floor(i / 8) * 30]
-  if (step === 2) return [45 + g * 77 + (n % 4) * 15 - 22, 60 + g % 2 * 50 + Math.floor(n / 4) * 15]
-  return [35 + g * 75 + (n % 3) * 17, 185 - Math.floor(n / 3) * 17]
-}
 
 export default function Hero() {
-  const [step, setStep] = useState(0)
-  const [auto, setAuto] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
-
-  useEffect(() => {
-    if (!auto || step === 3) return
-    const t = setTimeout(() => setStep(step + 1), 1800)
-    return () => clearTimeout(t)
-  }, [auto, step])
-
   return (
     <div className="hero">
       <div className="wrap">
         <Intro />
-        <div className="panel">
+        <div id="about" className="about">
           <div>
-            <div className="steps">
-              {flow.map(([name], i) => (
-                <button key={name} className={`step ${i === step ? 'on' : ''}`} aria-pressed={i === step} onClick={() => { setAuto(false); setStep(i) }}>{name}</button>
-              ))}
-            </div>
-            <p className="mute mt-4 min-h-14">{flow[step][1]}</p>
+            <h2>About me</h2>
+            <p>I’m Riyam Kafle, an IT graduate from Nepal. My work sits where technology meets everyday business: understanding what people need, organizing information and turning data into something useful.</p>
+            <p>Along the way I have worked with documentation, business operations, software teams and analytics projects. I enjoy asking why something happens, then looking for evidence.</p>
+            <p>I want to keep learning, deepen my skills in analysis and research, and grow into work that helps organizations make better decisions.</p>
           </div>
-          <svg viewBox="0 0 320 200" className="w-full" aria-hidden="true">
-            {Array.from({ length: 40 }, (_, i) => {
-              const [x, y] = spot(i, step)
-              return <circle key={i} className="dot" r="6" style={{ transform: `translate(${x}px, ${y}px)`, transitionDelay: `${i * 12}ms` }} />
-            })}
-          </svg>
+          <dl>
+            {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
         </div>
       </div>
     </div>
