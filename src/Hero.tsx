@@ -15,10 +15,10 @@ export default function Hero() {
         <div id="about" className="about">
           <div>
             <h2>About me</h2>
-            <p>I’m Riyam Kafle, an IT graduate from Nepal. My work sits where technology meets everyday business: understanding what people need, organizing information and turning data into something useful.</p>
-            <p>At Nimble Infosys, I act as a bridge between the technical and business sales teams. I speak directly with clients, gather requirements and turn their needs into tasks the technical team can act on. My digital marketing experience also helps me support the marketing team with content.</p>
-            <p>Along the way I have worked with documentation, business operations, software teams and analytics projects. I enjoy asking why something happens, then looking for evidence.</p>
-            <p>I want to keep learning, deepen my skills in analysis and research, and grow into work that helps organizations make better decisions.</p>
+            <p>I’m Riyam, an IT graduate from Nepal. Every team has its own goals and pressures, so I start by listening.</p>
+            <p>Your time and ideas matter to me. I work to understand what you need, explain things clearly and follow through, so people and technology move in the same direction.</p>
+            <p>I don’t claim to know everything. I bring curiosity, care and a willingness to learn from the people around me.</p>
+            <p>If you’re building something where clarity and teamwork matter, <a className="underline" href="#contact">I’d love to hear about it</a>.</p>
           </div>
           <dl>
             {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
