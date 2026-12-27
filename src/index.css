@@ -232,3 +232,10 @@ h2::after { width:2.5rem; height:3px; margin-top:.6rem; }
 .about dl > div { border-top:1px solid var(--line); padding:.7rem 0; }
 .about dt { font-weight:700; color:var(--accent); }
 @media (min-width:860px) { .about { grid-template-columns:1.6fr 1fr; gap:3rem; padding:2rem; } }
+.beyond { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1rem; }
+.beyond li { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.25rem; transition:transform .2s; }
+.beyond li:hover { transform:translateY(-4px) rotate(-1deg); }
+.beyond span { font-size:2rem; }
+.beyond h3 { margin:.4rem 0; font-size:1.1rem; }
+.cr7 { margin-top:1.5rem; text-align:center; font-weight:600; }
+@media (prefers-reduced-motion: reduce) { .beyond li { transition:none; } .beyond li:hover { transform:none; } }

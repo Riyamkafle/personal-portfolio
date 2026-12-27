@@ -1,3 +1,4 @@
+import Beyond from './Beyond'
 import Extra from './Extra'
 import Nav from './Nav'
 import Card from './Card'
@@ -74,6 +75,7 @@ export default function App() {
         </section>
 
         <Extra />
+        <Beyond />
       </main>
     </>
   )
