@@ -14,7 +14,7 @@ export const featured: Project[] = [
   { title: 'Australia Student Visa Intelligence', text: 'Analytics on Australian student visas for Nepali applicants, using Department of Home Affairs data.', tags: ['Django', 'PostgreSQL', 'Python'], code: gh('australia-nepal-visa-analytics'), live: 'https://aus-visa-insight.reyamkafle.workers.dev/' },
   { title: 'NEA Nepal Electricity Baseline', text: 'Annual baseline for FY2019/20 to 2024/25 from NEA reports, designed to take 2026 flood data.', tags: ['Python', 'SQL'], code: gh('nea-nepal-flood-dashboard') },
   { title: 'Aarambha Hospital Dashboard', text: 'Patient data, billing vs insurance, bed occupancy and diagnosis frequency.', tags: ['Power BI', 'DAX', 'Excel'], code: gh('Aarambha_hospital_analysis') },
-  { title: 'DHS Family Planning Analysis', text: 'Modern contraceptive use among married women aged 15–49, using survey sampling weights.', tags: ['Python', 'Pandas'], code: gh('DHS-Family-Planning-Analysis-Python') },
+  { title: 'DHS Family Planning Analysis', text: 'Modern contraceptive use among married women aged 15-49, using survey sampling weights.', tags: ['Python', 'Pandas'], code: gh('DHS-Family-Planning-Analysis-Python') },
 ]
 
 export const more: Project[] = [

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Connect With Me — Hobbies & Passions</title>
+  <title>Connect With Me, Hobbies & Passions</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
@@ -606,14 +606,18 @@
 .hobbies-view { display:block; }
 #openHobbiesBtn, .topbar { display:none; }
 body { display:block; }
+/* polish */
+:root { --bg:#ebeee9; --ink:#1b2a27; --forest:#1f3d35; --forest-dark:#172f29; }
+body { font-family:"Segoe UI",system-ui,sans-serif; background-image:linear-gradient(#1f3d350d 1px,transparent 1px),linear-gradient(90deg,#1f3d350d 1px,transparent 1px); background-size:32px 32px; }
+h1,h2,.landing-title,.section-title,.card h2 { font-family:Georgia,"Times New Roman",serif; }
 </style>
 </head>
 <body>
-  <a id="home" href="/#beyond" class="back-btn" style="position:fixed;top:12px;left:12px;text-decoration:none;z-index:9">← Portfolio</a>
+  <a id="home" href="/#beyond" class="back-btn" style="position:fixed;top:12px;left:12px;text-decoration:none;z-index:9">Portfolio</a>
   <main class="container" style="padding-top:44px">
     <!-- VIEW 1: Initial Connect With Me Screen -->
     <section class="landing-view" id="landingView">
-      <div class="eyebrow-pill">✦ Personal Space</div>
+      <div class="eyebrow-pill">Personal Space</div>
       <h1 class="landing-title">Beyond the <em>data &amp; code.</em></h1>
       <p class="landing-sub">
         Curious about the person behind the dashboards, SQL queries, and problem solving?
@@ -621,15 +625,15 @@ body { display:block; }
       </p>
       <button class="connect-btn" id="openHobbiesBtn" type="button">
         <span>Connect With Me</span>
-        <span class="sparkle">✦</span>
+        <span class="sparkle"></span>
       </button>
     </section>
 
     <!-- VIEW 2: Aesthetic Bento Grid -->
     <section class="hobbies-view" id="hobbiesView" aria-label="My Hobbies and Passions">
       <div class="topbar">
-        <button class="back-btn" id="backBtn" type="button">← Back</button>
-        <div class="tag-row" style="margin:0;">✦ 01 // My Hobbies &amp; Passions</div>
+        <button class="back-btn" id="backBtn" type="button">Back</button>
+        <div class="tag-row" style="margin:0;">My Hobbies &amp; Passions</div>
       </div>
 
       <div class="bento-grid">
@@ -640,9 +644,9 @@ body { display:block; }
             <p class="section-sub">
               The human behind the spreadsheets, queries &amp; code.
             </p>
-            <div class="know-pill">Know Me Personally ✦</div>
+            <div class="know-pill">Know Me Personally</div>
           </div>
-          <div class="tag-row">✳ Beyond the desk</div>
+          <div class="tag-row">Beyond the desk</div>
         </div>
 
         <!-- Card 1: Squad Player -->
@@ -717,7 +721,7 @@ body { display:block; }
 
         <!-- Card 6: Certified Filmy (spans 1 col nicely on desktop grid) -->
         <article class="card card-filmy" style="grid-column: span 3;">
-          <div class="ticket-stub">ADMIT ONE • BOLLYWOOD</div>
+          <div class="ticket-stub">ADMIT ONE | BOLLYWOOD</div>
           <div style="max-width: 60ch;">
             <h2>Certified Filmy</h2>
             <p>
@@ -734,7 +738,7 @@ body { display:block; }
           <div class="cr7-left">
             <div class="cr7-num">7</div>
             <div class="cr7-text">
-              If you’re also a <strong>Cristiano Ronaldo</strong> fan, cheers — instant respect!
+              If you’re also a <strong>Cristiano Ronaldo</strong> fan, cheers, instant respect!
             </div>
           </div>
           <button class="siuuu-btn" id="siuuuBtn" type="button">

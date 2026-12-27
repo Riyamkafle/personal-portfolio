@@ -14,7 +14,7 @@ export default function Work() {
           <div>
             <h2>{b.title}</h2>
             <p className="mute mb-4">{b.text}</p>
-            <a className="btn solid" href={`#/${b.id}`}>Explore →</a>
+            <a className="btn solid" href={`#/${b.id}`}>Explore</a>
           </div>
           <ul>{b.items.map(t => <li key={t}><a href={`#/${b.id}`}>{t}</a></li>)}</ul>
         </section>

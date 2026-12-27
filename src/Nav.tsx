@@ -23,8 +23,8 @@ export default function Nav({ onSearch, onTheme }: { onSearch: () => void; onThe
       <nav className="wrap nav" aria-label="Primary">
         <a href="#top" className="brand" onClick={() => setOpen(false)}>{profile.name}</a>
         <button className="tool" onClick={() => { setOpen(false); onSearch() }}>Search</button>
-        <button className="tool" onClick={onTheme} aria-label="Toggle theme">◐</button>
-        <button className="tool burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? '✕ Close' : '☰ Menu'}</button>
+        <button className="tool" onClick={onTheme} aria-label="Toggle theme">Theme</button>
+        <button className="tool burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
         <div id="menu" className={`menu ${open ? 'show' : ''}`}>
           {links.map(([id, label]) => (
             <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined} onClick={() => setOpen(false)}>{label}</a>

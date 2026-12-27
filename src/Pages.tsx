@@ -15,7 +15,7 @@ export default function Pages({ page }: { page: string }) {
   return (
     <div className="wrap page">
       <aside className="side">
-        <a href="#top" className="font-bold">← {profile.name}</a>
+        <a href="#top" className="font-bold">{profile.name}</a>
         <nav aria-label="Pages">{Object.entries(names).map(([k, v]) => <a key={k} href={`#/${k}`} aria-current={k === current ? 'page' : undefined}>{v}</a>)}</nav>
         <div className="toc">{items.map(([id, label]) => <button key={id} onClick={() => go(id)}>{label}</button>)}</div>
         <a className="btn" href="#contact">Contact me</a>

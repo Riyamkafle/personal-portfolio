@@ -239,3 +239,9 @@ h2::after { width:2.5rem; height:3px; margin-top:.6rem; }
 .beyond h3 { margin:.4rem 0; font-size:1.1rem; }
 .cr7 { margin-top:1.5rem; text-align:center; font-weight:600; }
 @media (prefers-reduced-motion: reduce) { .beyond li { transition:none; } .beyond li:hover { transform:none; } }
+
+/* polish */
+:root:not([data-theme="dark"]) { --bg:#ebeee9; --soft:#e0e6df; --card:#f8f9f6; --ink:#1b2a27; --line:#cbd4cd; --accent:#1a5346; --forest:#1f3d35; }
+body { background-image:linear-gradient(#1f3d350d 1px,transparent 1px),linear-gradient(90deg,#1f3d350d 1px,transparent 1px); background-size:32px 32px; }
+:root[data-theme="dark"] body { background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px); background-size:32px 32px; }
+.hero { background:transparent; }
