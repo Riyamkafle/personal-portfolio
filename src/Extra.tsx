@@ -24,7 +24,8 @@ export default function Extra() {
       </section>
 
       <section id="domain" className="wrap sec">
-        <h2>Domain knowledge</h2>
+        <h2>People, property and process</h2>
+        <p className="mute mb-5 max-w-2xl">I work at <a className="underline" href="https://nimble.com.np" target="_blank" rel="noopener noreferrer">Nimble Infosys</a>, which builds HR, asset and workflow software for organizations in Nepal. Good systems start with how an organization really works.</p>
         <div className="flex flex-wrap gap-2 mb-4">
           {domain.map(([n], i) => <button key={n} className="btn" aria-pressed={tab === i} onClick={() => setTab(i)}>{n}</button>)}
         </div>

@@ -6,11 +6,9 @@ export const research = [{
 }]
 
 export const domain = [
-  ['HRMS', 'Employee records, attendance, leave and roles.', 'Who approves what, and what happens when that person is away?'],
-  ['Payroll', 'Salary, allowances, deductions and tax.', 'Which inputs change monthly, and who checks them before payment?'],
-  ['Inventory', 'Stock received, issued and on hand.', 'How are returns and damaged items recorded?'],
-  ['Fixed assets', 'Purchase, assignment, depreciation and disposal.', 'Who holds each asset today?'],
-  ['Workflow', 'Requests, approvals and status tracking.', 'Where do requests usually get stuck?'],
+  ['People', 'HR and payroll: the employee journey from recruitment and onboarding through attendance, leave, pay, appraisal and exit. In Nepal this means designing around the Labour Act, SSF, PF, CIT and TDS.', 'Which rules differ between branches, grades or contract types?'],
+  ['Property', 'Fixed assets and inventory: each item tracked from purchase through assignment, maintenance and depreciation to retirement, across branches and stores.', 'Who holds each asset today, and how does a transfer get recorded?'],
+  ['Process', 'Recruitment, documents, memos and multi-level approvals: replacing paper trails with steps that everyone can see.', 'Where do requests wait the longest, and why?'],
 ]
 
 export const posts = [
