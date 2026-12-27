@@ -1,4 +1,4 @@
-import Greet from "./Greet"
+import Intro from './Intro'
 import { useEffect, useState } from 'react'
 
 const flow = [
@@ -31,17 +31,7 @@ export default function Hero() {
   return (
     <div className="hero">
       <div className="wrap">
-        <div className="hero-grid">
-          <div>
-            <h1><Greet />, I’m Riyam.</h1><p className="lead">I turn business needs into working insight.</p>
-            <p className="mute text-lg mt-5">I’m a Business Development Officer in Kathmandu, working between clients, technical teams and data.</p>
-            <div className="flex gap-3 flex-wrap mt-8">
-              <a className="btn solid" href="#projects">See my projects</a>
-              <a className="btn" href="#contact">Contact me</a>
-            </div>
-          </div>
-          <img className="photo" src="/photo.jpg" alt="Riyam Kafle" onError={e => e.currentTarget.style.display = 'none'} />
-        </div>
+        <Intro />
         <div className="panel">
           <div>
             <div className="steps">

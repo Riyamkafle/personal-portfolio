@@ -1,3 +1,4 @@
+import Card from './Card'
 import { useEffect, useRef, useState } from 'react'
 import Hero from './Hero'
 import { profile, featured, more, services, duties, skills, education, type Project } from './data'
@@ -5,37 +6,6 @@ import { profile, featured, more, services, duties, skills, education, type Proj
 const all = [...featured, ...more]
 const tags = [...new Set(all.flatMap(p => p.tags))]
 const ext = { target: '_blank', rel: 'noopener noreferrer' }
-
-function Art({ i }: { i: number }) {
-  return (
-    <div className="art">
-      <svg viewBox="0 0 200 90" aria-hidden="true" fill="currentColor">
-        {i === 0 && <path className="draw" d="M10 70 L45 55 L75 62 L110 30 L145 45 L190 12" fill="none" stroke="currentColor" strokeWidth="5" />}
-        {i === 1 && [30, 45, 38, 60, 52, 75].map((h, n) => <rect key={n} className="grow" x={15 + n * 30} y={85 - h} width="18" height={h} rx="4" />)}
-        {i === 2 && Array.from({ length: 24 }, (_, n) => <rect key={n} className="grow" x={20 + (n % 8) * 21} y={12 + Math.floor(n / 8) * 26} width="15" height="18" rx="4" opacity={n % 3 ? 1 : .35} />)}
-        {i === 3 && Array.from({ length: 16 }, (_, n) => <circle key={n} className="grow" cx={100 + 36 * Math.cos(n * Math.PI / 8)} cy={45 + 36 * Math.sin(n * Math.PI / 8)} r="6" opacity={.3 + n / 23} />)}
-      </svg>
-      Illustration
-    </div>
-  )
-}
-
-function Card({ p, art, skill }: { p: Project; art?: number; skill: string }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <article className={`proj ${skill && !p.tags.includes(skill) ? 'dim' : ''}`}>
-      {art !== undefined && <Art i={art} />}
-      <h3>{p.title}</h3>
-      <div className="flex gap-2 flex-wrap">{p.tags.map(t => <span key={t} className="tag">{t}</span>)}</div>
-      <button className="text-left font-bold text-(--accent)" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Hide details' : 'Show details'}</button>
-      {open && <p className="mute">{p.text}</p>}
-      <div className="flex gap-2 flex-wrap mt-auto">
-        {p.live && <a className="btn solid" href={p.live} {...ext}>Live demo</a>}
-        <a className="btn" href={p.code} {...ext}>View code</a>
-      </div>
-    </article>
-  )
-}
 
 export default function App() {
   const [skill, setSkill] = useState('')
@@ -90,9 +60,9 @@ export default function App() {
             {tags.map(t => <button key={t} className="btn" aria-pressed={skill === t} onClick={() => setSkill(skill === t ? '' : t)}>{t}</button>)}
           </div>
           <p className="mute mb-6" aria-live="polite">{skill ? `${skill}: ${all.filter(p => p.tags.includes(skill)).map(p => p.title).join(', ')}` : 'Showing all projects.'}</p>
-          <div className="bento">{featured.map((p, i) => <Card key={p.title} p={p} art={i} skill={skill} />)}</div>
+          <div className="cards">{featured.map((p, i) => <Card key={p.title} p={p} art={i} skill={skill} />)}</div>
           <h2 className="mt-14">More projects</h2>
-          <div className="grid md:grid-cols-2 gap-5">{more.map(p => <Card key={p.title} p={p} skill={skill} />)}</div>
+          <div className="cards">{more.map((p, i) => <Card key={p.title} p={p} art={i} skill={skill} />)}</div>
         </section>
 
         <section id="experience" className="wrap sec">
