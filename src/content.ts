@@ -25,10 +25,17 @@ export const domains = [
 ]
 
 export const projects = [
-  { id: 'visa', title: 'Regime-Aware Forecasting of Australian Student Visa Grant Rates: Evidence from Nepali Applicants', status: 'Independent research manuscript: completed, unpublished',
-    text: 'An independent quantitative study of student visa grant-rate patterns among Nepali applicants, using official Australian Department of Home Affairs data.',
-    details: [['Focus', 'Historical, quarterly and annual trends, applicant characteristics where the data supports it, changes in outcomes, forecasting and what these mean for student mobility.'], ['Data', 'Australian Department of Home Affairs visa statistics, BP0015.'], ['Abstract, questions, methods, findings and limitations', 'To be added from the final manuscript.']],
-    links: [['Interactive dashboard', 'https://aus-visa-insight.reyamkafle.workers.dev/'], ['GitHub repository', 'https://github.com/Riyamkafle/australia-nepal-visa-analytics']], manuscript: true },
+  { id: 'visa', title: 'Structural Breaks and Short-Term Forecasts of Australian Student Visa Grant Rates for Nepali Applicants, 2005 to 2026', status: 'Independent research manuscript: completed, unpublished',
+    text: 'A study of quarterly student visa grant rates for Nepali applicants over 84 quarters (2005Q3 to 2026Q2), asking when the rate shifted and whether policy dates improve short-term forecasts.',
+    details: [
+      ['Abstract', 'Structural break analysis selects three breaks in the aggregate series, near 2008Q4, 2010Q4 and 2022Q2. The aggregate grant rate fell to 48.9% in 2026Q1 and partly recovered to 55.2% in 2026Q2. The results describe timing and forecast performance, not causal effects.'],
+      ['Research questions', 'Where are the structural breaks and how do they align with policy changes? Do regime-aware models forecast better than standard benchmarks? Does this differ onshore and offshore? How well do the prediction intervals perform?'],
+      ['Data', 'Department of Home Affairs Student visa program dataset on data.gov.au, release locked at 31 October 2026.'],
+      ['Methods', 'Bai-Perron break analysis, regime-aware ARIMA compared with seasonal naive, ETS and Auto-ARIMA (the last two for the aggregate series only), expanding-window backtesting and Diebold-Mariano tests, in R.'],
+      ['Key findings', 'The regime-aware model had the lowest aggregate mean absolute error at one, three and four quarters, but no difference stayed significant after correction. Against seasonal naive, a weak benchmark, it remained significantly better at two of four horizons both onshore and offshore. In early 2026 offshore rates were about 34 to 35% and onshore near 80%. No model reached nominal interval coverage.'],
+      ['Limitations', 'Aggregate counts cannot predict an individual outcome. Policy timing does not show causation. The sample is small and some breaks are unexplained or sensitive to specification.'],
+    ],
+    links: [['Interactive dashboard (descriptive)', 'https://aus-visa-insight.reyamkafle.workers.dev/'], ['Dashboard code', 'https://github.com/Riyamkafle/australia-nepal-visa-analytics']], manuscript: true },
   { id: 'nea', title: 'Nepal Electricity Authority (NEA): Energy Data Analytics & Dashboard', status: 'Ongoing project: dashboard development',
     text: 'An independent applied analytics project on Nepal’s electricity sector, using historical analysis, structured data management and visualization.',
     details: [['So far', 'An annual baseline for FY2019/20 to 2024/25 from NEA reports.'], ['In progress', 'Interactive dashboard development.'], ['Planned', 'Adding 2026 flood data.'], ['Tools', 'Python, PostgreSQL, SQL, data visualization.']],
