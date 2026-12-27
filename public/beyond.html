@@ -1,1 +1,776 @@
-cd ~/Desktop/my-portfolio && cat /dev/clipboard > public/beyond.html; head -1 public/beyond.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect With Me — Hobbies & Passions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3eb;
+      --bg-card: #ffffff;
+      --ink: #16241d;
+      --muted: #526159;
+      --forest: #123c2a;
+      --forest-dark: #0b261a;
+      --sage: #dce8de;
+      --terracotta: #8e4c2e;
+      --espresso: #2f2621;
+      --cream-warm: #f3e4c8;
+      --gold: #d6a44e;
+      --border: rgba(22, 36, 29, 0.1);
+      --shadow: 0 18px 40px rgba(18, 60, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(18, 60, 42, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    /* ============ VIEW 1: LANDING CTA ============ */
+    .landing-view {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 22px;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .landing-view.hidden {
+      display: none;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--forest);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    .landing-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      line-height: 1.02;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .landing-title em {
+      color: var(--forest);
+      font-style: italic;
+    }
+
+    .landing-sub {
+      max-width: 50ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .connect-btn {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--forest);
+      color: #f8f6f0;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 16px 34px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 16px 34px rgba(18, 60, 42, 0.28);
+      transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .connect-btn:hover {
+      background: var(--forest-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 22px 42px rgba(18, 60, 42, 0.34);
+    }
+
+    .connect-btn span.sparkle {
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    /* ============ VIEW 2: BENTO HOBBIES GRID ============ */
+    .hobbies-view {
+      display: none;
+      animation: revealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hobbies-view.active {
+      display: block;
+    }
+
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--forest);
+      color: #fff;
+      transform: translateX(-2px);
+    }
+
+    /* Exact 3-column inspired Bento Layout */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 1.1fr 1.18fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Left Column Intro Block */
+    .intro-cell {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 6px 0 0;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2.6rem, 4.2vw, 3.8rem);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      color: #161d19;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 28ch;
+      margin-bottom: 20px;
+    }
+
+    .know-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      background: var(--forest);
+      color: #f6f3eb;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 10px 20px rgba(18, 60, 42, 0.22);
+    }
+
+    .tag-row {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* Cards Base */
+    .card {
+      position: relative;
+      border-radius: 22px;
+      padding: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 14px 30px rgba(20, 32, 26, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.95rem;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      opacity: 0.92;
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      margin-top: 18px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Card 1: Squad Player */
+    .card-squad {
+      background: linear-gradient(145deg, #164833 0%, #0f3324 100%);
+      color: #f4f1ea;
+    }
+
+    .card-squad .badge-chip {
+      background: #f4f1ea;
+      color: var(--forest-dark);
+    }
+
+    .pitch-art {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      width: 118px;
+      height: 118px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .polaroid {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 96px;
+      height: 96px;
+      background: #f6f3eb;
+      padding: 6px 6px 16px;
+      border-radius: 6px;
+      transform: rotate(6deg);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+    }
+
+    /* Card 2: Now Playing */
+    .card-music {
+      background: linear-gradient(135deg, #8b4929 0%, #4b3d2b 62%, #3a372a 100%);
+      color: #f7f3eb;
+    }
+
+    .note-sticker {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: #fff8e7;
+      color: #2f2621;
+      font-family: "Caveat", cursive;
+      font-size: 1.05rem;
+      line-height: 1.05;
+      padding: 7px 11px;
+      border-radius: 6px;
+      transform: rotate(5deg);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .music-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .vinyl {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #d67f45 0 16%, #181412 17% 28%, #322b28 29% 58%, #151210 59% 100%);
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      animation: spinSlow 10s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .wave-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 28px;
+      margin-top: 6px;
+    }
+
+    .wave-bar span {
+      width: 3px;
+      background: rgba(247, 243, 235, 0.72);
+      border-radius: 99px;
+      animation: pulse 1.2s ease-in-out infinite alternate;
+    }
+
+    .wave-bar span:nth-child(1) { height: 10px; animation-delay: 0s; }
+    .wave-bar span:nth-child(2) { height: 22px; animation-delay: 0.2s; }
+    .wave-bar span:nth-child(3) { height: 15px; animation-delay: 0.4s; }
+    .wave-bar span:nth-child(4) { height: 26px; animation-delay: 0.1s; }
+    .wave-bar span:nth-child(5) { height: 14px; animation-delay: 0.3s; }
+    .wave-bar span:nth-child(6) { height: 20px; animation-delay: 0.5s; }
+    .wave-bar span:nth-child(7) { height: 9px; animation-delay: 0.25s; }
+
+    @keyframes pulse {
+      from { transform: scaleY(0.5); opacity: 0.55; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* Card 3: Best Company */
+    .card-company {
+      background: linear-gradient(155deg, #f7ebd2 0%, #ebd7b3 100%);
+      color: #2b231b;
+    }
+
+    .stamp {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 48px;
+      height: 58px;
+      border: 2px dashed rgba(43, 35, 27, 0.3);
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Card 4: Captain's Values */
+    .card-values {
+      background: #fdfcf8;
+      color: #1f2923;
+      border: 1px solid rgba(22, 36, 29, 0.1);
+    }
+
+    .compass-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #6b5d4d;
+    }
+
+    /* Card 5: Recharge Mode */
+    .card-nature {
+      background: linear-gradient(160deg, #4b5c37 0%, #2d3d22 100%);
+      color: #f3f5ee;
+    }
+
+    .card-nature .badge-chip {
+      background: #f3f5ee;
+      color: #2d3d22;
+    }
+
+    /* Card 6: Certified Filmy */
+    .card-filmy {
+      background: linear-gradient(160deg, #2e241f 0%, #1d1612 100%);
+      color: #f5efe4;
+    }
+
+    .card-filmy .badge-chip {
+      background: #f5efe4;
+      color: #2e241f;
+    }
+
+    .ticket-stub {
+      position: absolute;
+      top: 22px;
+      right: 18px;
+      background: #dfab52;
+      color: #231910;
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transform: rotate(-4deg);
+      border: 1.5px dashed rgba(35, 25, 16, 0.45);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ============ CREATIVE CRISTIANO "SIUUU!" BANNER ============ */
+    .cr7-wrap {
+      margin-top: 26px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cr7-banner {
+      width: 100%;
+      max-width: 780px;
+      background: linear-gradient(135deg, #0d2b1e 0%, #143f2c 55%, #0c2419 100%);
+      border: 1px solid rgba(214, 164, 78, 0.45);
+      border-radius: 999px;
+      padding: 14px 20px 14px 24px;
+      color: #f7f4ec;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 18px 38px rgba(13, 43, 30, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      flex-wrap: wrap;
+    }
+
+    .cr7-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cr7-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e7be6a, #b8822e);
+      color: #0e241a;
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(214, 164, 78, 0.35);
+    }
+
+    .cr7-text {
+      font-size: 0.96rem;
+      line-height: 1.35;
+    }
+
+    .cr7-text strong {
+      color: #f0ca7b;
+      font-weight: 800;
+    }
+
+    .siuuu-btn {
+      background: #f6f3eb;
+      color: #0f3324;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .siuuu-btn:hover {
+      background: #f0ca7b;
+      transform: scale(1.05);
+    }
+
+    .siuuu-toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0d2b1e;
+      color: #f0ca7b;
+      border: 1px solid rgba(240, 202, 123, 0.5);
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+      z-index: 99;
+    }
+
+    .siuuu-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 980px) {
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .intro-cell {
+        grid-column: span 2;
+      }
+      .cr7-banner {
+        border-radius: 24px;
+        justify-content: center;
+        text-align: center;
+      }
+      .cr7-left {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .intro-cell {
+        grid-column: span 1;
+      }
+      .polaroid, .note-sticker, .ticket-stub {
+        position: static;
+        transform: none;
+        margin-bottom: 14px;
+        width: fit-content;
+      }
+    }
+  @media (max-width:980px){.card-filmy{grid-column:1/-1!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <a id="home" href="/#beyond" class="back-btn" style="position:fixed;top:12px;left:12px;text-decoration:none;z-index:9">← Portfolio</a>
+  <main class="container" style="padding-top:44px">
+    <!-- VIEW 1: Initial Connect With Me Screen -->
+    <section class="landing-view" id="landingView">
+      <div class="eyebrow-pill">✦ Personal Space</div>
+      <h1 class="landing-title">Beyond the <em>data &amp; code.</em></h1>
+      <p class="landing-sub">
+        Curious about the person behind the dashboards, SQL queries, and problem solving?
+        Step inside to explore my hobbies, music, and favorite stories, and the curiosity driving me toward further study and work that helps people make better decisions.
+      </p>
+      <button class="connect-btn" id="openHobbiesBtn" type="button">
+        <span>Connect With Me</span>
+        <span class="sparkle">✦</span>
+      </button>
+    </section>
+
+    <!-- VIEW 2: Aesthetic Bento Grid -->
+    <section class="hobbies-view" id="hobbiesView" aria-label="My Hobbies and Passions">
+      <div class="topbar">
+        <button class="back-btn" id="backBtn" type="button">← Back</button>
+        <div class="tag-row" style="margin:0;">✦ 01 // My Hobbies &amp; Passions</div>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Intro Header Block -->
+        <div class="intro-cell">
+          <div>
+            <h1 class="section-title">Connect<br />With Me</h1>
+            <p class="section-sub">
+              The human behind the spreadsheets, queries &amp; code.
+            </p>
+            <div class="know-pill">Know Me Personally ✦</div>
+          </div>
+          <div class="tag-row">✳ Beyond the desk</div>
+        </div>
+
+        <!-- Card 1: Squad Player -->
+        <article class="card card-squad">
+          <div class="polaroid" aria-hidden="true">⚽</div>
+          <div>
+            <h2>Squad<br />Player</h2>
+            <p style="max-width: 24ch;">
+              Always down for a futsal match or a proper football fixture. Teamwork over solo glory, always.
+            </p>
+          </div>
+          <div class="badge-chip">⚽ Team First</div>
+          <svg class="pitch-art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="6" width="108" height="108" rx="6" />
+            <line x1="6" y1="60" x2="114" y2="60" />
+            <circle cx="60" cy="60" r="18" />
+            <rect x="30" y="6" width="60" height="22" />
+            <rect x="30" y="92" width="60" height="22" />
+          </svg>
+        </article>
+
+        <!-- Card 2: Now Playing -->
+        <article class="card card-music">
+          <div class="note-sticker">On heavy<br />rotation ⚡</div>
+          <div class="music-top">
+            <div class="vinyl" aria-hidden="true"></div>
+            <div>
+              <h2 style="margin-bottom:4px;">Now Playing</h2>
+              <div class="wave-bar" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+          <p>
+            Hard rock when the energy needs a boost.<br />
+            Irish folk &amp; acoustic when it’s time to unwind.
+          </p>
+        </article>
+
+        <!-- Card 3: Best Company -->
+        <article class="card card-company">
+          <div class="stamp" aria-hidden="true">🤝</div>
+          <div>
+            <h2>Best<br />Company</h2>
+            <p>
+              I thrive among peers, teammates, and people with good stories to share.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 4: Captain's Values -->
+        <article class="card card-values">
+          <div>
+            <h2>Captain’s<br />Values</h2>
+            <p>
+              Clear communication, backing your people, and taking responsibility. On and off the pitch.
+            </p>
+          </div>
+          <div class="compass-badge">🧭 Leadership &amp; Loyalty</div>
+        </article>
+
+        <!-- Card 5: Recharge Mode -->
+        <article class="card card-nature">
+          <div>
+            <h2>Recharge<br />Mode</h2>
+            <p>
+              Nature is my reset button. Whenever screens get too loud, the outdoors bring me back.
+            </p>
+          </div>
+          <div class="badge-chip">🌿 Nature</div>
+        </article>
+
+        <!-- Card 6: Certified Filmy (spans 1 col nicely on desktop grid) -->
+        <article class="card card-filmy" style="grid-column: span 3;">
+          <div class="ticket-stub">ADMIT ONE • BOLLYWOOD</div>
+          <div style="max-width: 60ch;">
+            <h2>Certified Filmy</h2>
+            <p>
+              Pure Bollywood film fan. Give me an epic storyline, iconic dialogue, and big drama.
+            </p>
+          </div>
+          <div class="badge-chip">🎬 Cinephile</div>
+        </article>
+      </div>
+
+      <!-- Creative Cristiano Ronaldo Fan Banner -->
+      <div class="cr7-wrap">
+        <div class="cr7-banner">
+          <div class="cr7-left">
+            <div class="cr7-num">7</div>
+            <div class="cr7-text">
+              If you’re also a <strong>Cristiano Ronaldo</strong> fan, cheers — instant respect!
+            </div>
+          </div>
+          <button class="siuuu-btn" id="siuuuBtn" type="button">
+            <span>SIUUU!</span>
+            <span>🐐</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="siuuu-toast" id="siuuuToast">SIUUU! 🐐 CR7 mentality unlocked!</div>
+
+  <script>
+    const landingView = document.getElementById("landingView");
+    const hobbiesView = document.getElementById("hobbiesView");
+    const openHobbiesBtn = document.getElementById("openHobbiesBtn");
+    const backBtn = document.getElementById("backBtn");
+    const siuuuBtn = document.getElementById("siuuuBtn");
+    const siuuuToast = document.getElementById("siuuuToast");
+
+    openHobbiesBtn.addEventListener("click", () => {
+      landingView.classList.add("hidden");
+      hobbiesView.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    backBtn.addEventListener("click", () => {
+      hobbiesView.classList.remove("active");
+      landingView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    let toastTimer;
+    siuuuBtn.addEventListener("click", () => {
+      clearTimeout(toastTimer);
+      siuuuToast.classList.add("show");
+      toastTimer = setTimeout(() => {
+        siuuuToast.classList.remove("show");
+      }, 2400);
+    });
+  </script>
+</body>
+</html>
