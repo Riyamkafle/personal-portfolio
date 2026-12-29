@@ -17,7 +17,7 @@ export default function Card({ p, skill }: { p: Project; art: number; skill: str
   return (
     <article className="pj">
       <div className="pj-shot">
-        {noImage ? <small>Screenshot coming soon</small> : <img src={`/projects/${p.code.split('/').pop()}.webp`} alt={`${p.title} screenshot`} loading="lazy" decoding="async" width="1000" height="563" onError={() => setNoImage(true)} />}
+        {noImage ? <small>Screenshot coming soon</small> : <img src={`/projects/${p.code.split('/').pop()}.webp`} alt={`${p.title} screenshot`} loading="eager" fetchPriority="low" decoding="async" width="1000" height="563" onError={() => setNoImage(true)} />}
       </div>
       <div className="pj-body">
         <div className="pj-meta">
