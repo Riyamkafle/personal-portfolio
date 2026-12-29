@@ -527,3 +527,16 @@ main .about { margin-top:2.5rem; }
 #projects .pj-actions { font-size:.82rem; }
 #projects .pj-actions a { font-weight:600; }
 #projects .pj-actions .pj-main { padding:.4rem .9rem; }
+
+/* green Calibri cards */
+.pj,.xp-role,.xp-card,.bt-tile,.paper,.about,.letter,.post-card,dialog { font-family:Calibri,Carlito,"Segoe UI",sans-serif; }
+.pj :is(h3),.xp-role h3,.xp-card h3,.bt-tile :is(h3,strong),.paper h3,.about h2,.post-card :is(h2,.post-mail),.letter :is(.letter-hi,label,input),#projects .pj h3 { font-family:Calibri,Carlito,"Segoe UI",sans-serif; }
+#projects .pj,.about,.paper,.bt-biz,.bt-web,.bt-edu { --mute:color-mix(in srgb,var(--ink) 88%,transparent); background:color-mix(in srgb,#2f8f6b 17%,var(--card)); border-color:color-mix(in srgb,#1f5e50 40%,var(--line)); color:var(--ink); }
+.letter { background:#e3f1e8; }
+#projects .pj h3 { font-size:1.25rem; font-weight:700; }
+#projects .pj p { font-size:1.02rem; }
+#projects .pj ul li { font-size:.85rem; background:var(--card); }
+#projects .pj-actions a:not(.pj-main) { font-size:.98rem; }
+.xp-card p { color:var(--ink); font-size:1rem; }
+.bt-web,.bt-edu { grid-column:span 6; }
+@media (max-width:900px) { .bt-web,.bt-edu { grid-column:span 12; } }

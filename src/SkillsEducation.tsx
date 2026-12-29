@@ -4,10 +4,6 @@ const studies = [
   ['2024', 'BCA', 'Nihareeka College of IT and Management, Tribhuvan University'],
   ['2019', 'Higher Secondary', 'Sukuna Multiple Campus'],
 ]
-const certificates = [
-  ['2024', 'Advanced Data Analytics'],
-  ['2023', 'Tableau & Power BI'],
-]
 
 // tile order and icon for each skill group in data.ts
 const look: Record<string, [string, string]> = {
@@ -42,14 +38,6 @@ export default function SkillsEducation() {
           </ol>
         </article>
 
-        <article className="bt-tile bt-cert">
-          <header><Icon d="M12 3a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM9 14l-2 7 5-3 5 3-2-7" /><h3>Certifications</h3></header>
-          <div>
-            {certificates.map(([year, title]) => (
-              <p key={title}><strong>{year}</strong><span>{title}</span></p>
-            ))}
-          </div>
-        </article>
       </div>
     </section>
   )

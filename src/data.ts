@@ -47,5 +47,4 @@ export const skills = {
 export const education = [
   'BCA, Nihareeka College of IT and Management, Tribhuvan University (2024)',
   'Higher Secondary, Sukuna Multiple Campus (2019)',
-  'Certifications: Advanced Data Analytics (2024), Tableau & Power BI (2023)',
 ]
