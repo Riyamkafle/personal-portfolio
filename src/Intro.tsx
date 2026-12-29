@@ -15,7 +15,7 @@ export default function Intro() {
       <figure className="rk-stage">
         <div className="rk-arch" aria-hidden="true" />
         <div className="rk-back" aria-hidden="true" />
-        <img className="rk-photo" src="/photo.webp" fetchPriority="high" alt="Riyam Kafle" />
+        <img className="rk-photo" width="800" height="1000" src="/photo.webp" fetchPriority="high" alt="Riyam Kafle" />
         <figcaption className="rk-name">Riyam Kafle</figcaption>
       </figure>
     </div>
