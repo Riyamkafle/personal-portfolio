@@ -8,28 +8,38 @@ export default function Nav({ onSearch, onTheme }: { onSearch: () => void; onThe
   const [active, setActive] = useState('')
 
   useEffect(() => {
-    const scroll = () => setActive(links.filter(([id]) => {
-      const el = document.getElementById(id)
-      return el && el.getBoundingClientRect().top < innerHeight * .4
-    }).pop()?.[0] ?? '')
+    // highlight the section currently being read
+    const scroll = () => {
+      const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4
+      let id = '', best = -Infinity
+      for (const [key] of links) {
+        const top = document.getElementById(key)?.getBoundingClientRect().top
+        if (top !== undefined && top < innerHeight * (end ? 1 : .35) && top > best) { id = key; best = top }
+      }
+      setActive(id)
+    }
     const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
-    addEventListener('scroll', scroll)
+    scroll()
+    addEventListener('scroll', scroll, { passive: true })
+    addEventListener('resize', scroll)
     addEventListener('keydown', key)
-    return () => { removeEventListener('scroll', scroll); removeEventListener('keydown', key) }
+    return () => { removeEventListener('scroll', scroll); removeEventListener('resize', scroll); removeEventListener('keydown', key) }
   }, [])
 
   return (
-    <header className="bar">
-      <nav className="wrap nav" aria-label="Primary">
-        <a href="#top" className="brand" onClick={() => setOpen(false)}>{profile.name}</a>
-        <button className="tool" onClick={() => { setOpen(false); onSearch() }}>Search</button>
-        <button className="tool" onClick={onTheme} aria-label="Toggle theme">Theme</button>
-        <button className="tool burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
-        <div id="menu" className={`menu ${open ? 'show' : ''}`}>
+    <header className="bar nb-bar">
+      <nav className="wrap nb" aria-label="Primary">
+        <a href="#top" className="nb-brand" onClick={() => setOpen(false)}>
+          <span aria-hidden="true">RK</span>{profile.name}
+        </a>
+        <div id="menu" className={`nb-links ${open ? 'open' : ''}`}>
           {links.map(([id, label]) => (
-            <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined} onClick={() => setOpen(false)}>{label}</a>
+            <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={() => setOpen(false)}>{label}</a>
           ))}
         </div>
+        <button className="nb-btn" onClick={() => { setOpen(false); onSearch() }} aria-label="Search projects" title="Search (Ctrl+K)">⌕</button>
+        <button className="nb-btn" onClick={onTheme} aria-label="Toggle theme" title="Light or dark">◐</button>
+        <button className="nb-btn nb-burger" aria-label="Menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? '✕' : '☰'}</button>
       </nav>
     </header>
   )
